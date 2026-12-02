@@ -1,2 +1,4 @@
 # perp
-Modernized maintenance fork of Wayne Marshall’s perp (persistent process) UNIX service supervision suite, updated to compile and run cleanly on contemporary POSIX systems and strict C compilers.
+perp (persistent process) is a lightweight, UNIX-style service supervision and logging suite originally authored by Wayne Marshall (b0llix.net/perp). Designed in the minimalist tradition of daemontools and runit, it provides deterministic process monitoring, automatic restarts, and reliable log rotation without the architectural overhead of monolithic init systems.
+
+This repository is an active resuscitation and maintenance fork of the original codebase (last released upstream circa 2013). Its primary goal is to preserve the simplicity, small footprint, and stability of the original design while applying targeted fixes—such as strict C type-safety updates and modern POSIX compatibility adjustments—so perp continues to build and run cleanly on contemporary toolchains and operating systems.
