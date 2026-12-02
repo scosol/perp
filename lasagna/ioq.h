@@ -20,14 +20,14 @@ struct ioq {
   uchar_t   *buf;    /* internal buffer */
   size_t     n;      /* buffer length   */
   size_t     p;      /* position */
-  ssize_t  (*op)();  /* io operation */
+  ssize_t  (*op)(int, void *, size_t);  /* io operation */
 };
 typedef struct ioq  ioq_t;
 
 /* ioq_init()
 **   initialize an ioq_t object
 */
-extern void ioq_init(ioq_t *ioq, int fd, uchar_t *buf, size_t len, ssize_t (*op)());
+extern void ioq_init(ioq_t *ioq, int fd, uchar_t *buf, size_t len, ssize_t (*op)(int, void *, size_t));
 
 /* ioq_INIT()
 **   djb idiom for macro initialization of static ioq_t object, like so:

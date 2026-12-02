@@ -5,7 +5,7 @@
 #include "uchar.h"
 #include "ioq.h"
 
-void ioq_init(ioq_t *ioq, int fd, uchar_t *buf, size_t len, ssize_t (*op)())
+void ioq_init(ioq_t *ioq, int fd, uchar_t *buf, size_t len, ssize_t (*op)(int, void *, size_t))
 {
   ioq->fd  = fd;   /* file descriptor */
   ioq->buf = buf;  /* internal buffer */

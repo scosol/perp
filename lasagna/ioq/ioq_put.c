@@ -44,7 +44,7 @@
 
 
 /* internal declarations: */
-static int write_all(int fd, void *buf, size_t to_write, ssize_t (*op)());
+static int write_all(int fd, void *buf, size_t to_write, ssize_t (*op)(int, void *, size_t));
 
 
 /*
@@ -63,7 +63,7 @@ static int write_all(int fd, void *buf, size_t to_write, ssize_t (*op)());
 */      
 static
 int
-write_all(int fd, void *buf, size_t to_write, ssize_t (*op)())
+write_all(int fd, void *buf, size_t to_write, ssize_t (*op)(int, void *, size_t))
 {
   ssize_t  w = 0;
 

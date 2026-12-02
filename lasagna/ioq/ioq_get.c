@@ -63,7 +63,7 @@
 */           
 
 /* internal declarations: */
-static ssize_t read_once(int fd, void *buf, size_t to_read, ssize_t (*op)());
+static ssize_t read_once(int fd, void *buf, size_t to_read, ssize_t (*op)(int, void *, size_t));
 static size_t ioq_extract(ioq_t *ioq, void *data, size_t len);
 
 
@@ -78,7 +78,7 @@ static size_t ioq_extract(ioq_t *ioq, void *data, size_t len);
 */
 static
 ssize_t
-read_once(int fd, void *buf, size_t want, ssize_t (*op)())
+read_once(int fd, void *buf, size_t want, ssize_t (*op)(int, void *, size_t))
 {
   ssize_t r;
 
