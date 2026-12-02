@@ -1,7 +1,24 @@
 # CHANGES
 # perp release history and changelog
-# wcm, 2010.02.17 - 2013.01.11
+# wcm, scosol, 2010.02.17 - 2026.12.01
 # ===
+
+perp-2.08 (2026.12.01):
+ * lasagna/ioq: fix incompatible function pointer types for modern GCC
+    - The ioq library used K&R-style function pointers (ssize_t (*op)())
+      to store read/write operation callbacks. This silently accepted any
+      function pointer regardless of signature, which worked when the K&R
+      empty-parens syntax was the only way to avoid type checking.
+    - Modern GCC (4.0+) with -Wincompatible-pointer-types correctly rejects
+      passing properly-typed read() and write() to such declarations, since
+      read(int, void*, size_t) and write(int, const void*, size_t) are
+      incompatible function pointer types in C (void* vs const void*).
+    - Fix: update the ioq struct member and all declarations/definitions
+      to use proper prototypes (int, void*, size_t). Cast &write at the
+      four call sites that use it, since write() takes const void*.
+    - Callers passing &read are unaffected (exact match).
+    - This restores compilation with modern GCC while remaining compatible
+      with GCC 4.0+. The K&R () syntax is deprecated since C99.
 
 perp-2.07 (2013.01.11):
  * libasanga:
