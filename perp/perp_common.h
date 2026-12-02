@@ -8,7 +8,7 @@
 
 /* release version string: */
 #ifndef PERP_VERSION
-#define PERP_VERSION "2.07"
+#define PERP_VERSION "2.08"
 #endif
 
 /* default PERP_BASE directory: */

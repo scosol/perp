@@ -14,7 +14,7 @@
 
 /* release version string: */
 #ifndef RUNTOOLS_VERSION
-#define RUNTOOLS_VERSION "2.07"
+#define RUNTOOLS_VERSION "2.08"
 #endif
 
 

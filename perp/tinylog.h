@@ -7,7 +7,7 @@
 #define TINYLOG_H 1
 
 #ifndef TINYLOG_VERSION
-#define TINYLOG_VERSION  "2.07"
+#define TINYLOG_VERSION  "2.08"
 #endif
 
 /* what to name single concurrency lock file: */
